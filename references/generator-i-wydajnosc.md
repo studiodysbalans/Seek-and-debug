@@ -88,5 +88,20 @@ Błąd zatrzymuje build, więc niedokończona strona nie trafi na produkcję.
 - Jeden duży plik JS z `var`: nowa zmienna nadpisuje cudzą. Dawaj przedrostek modułu.
 - SVG z `<text>` gubi litery. Zamień tekst na krzywe.
 
+### Astro `ClientRouter`: skrypty i style po przejściu (DZIAŁA, strona z intrem 3D, 21-22.12.2026)
+Objaw: po przejściu na podstronę znika menu, przycisk reaguje podwójnie albo wraca domyślny motyw. Po odświeżeniu wszystko działa.
+Przyczyna: moduły uruchamiają się raz, a przejście podmienia dokument bez przeładowania.
+Rozwiązanie:
+- Start na `astro:page-load`, sprzątanie na `astro:before-swap` (`AbortController`, timery, `requestAnimationFrame`).
+- `<script is:inline>` potrzebuje `data-astro-rerun`.
+- Atrybuty na `<html>` (np. motyw) ustaw ponownie w `astro:after-swap`.
+- Tło wspólne dla podstron daj pod `transition:persist`, inaczej miga.
+
+### Styl z jednego komponentu Astro psuje inne strony (DZIAŁA, 21.12.2026)
+Objaw: podstrony nie dają się przewijać, choć blokada dotyczy tylko strony startowej.
+Przyczyna: `:global(html:not(.x)) { overflow: hidden }` trafił do wspólnego CSS i działał wszędzie tam, gdzie klasy `.x` nie było.
+Rozwiązanie: w regułach globalnych wymagaj obecności klasy (`html.gate:not(.gate-done)`), nie samego jej braku.
+Podobna pułapka: treść z `set:html` nie dostaje stylów komponentu, trzeba użyć `:global()` pod klasą rodzica.
+
 ### Zależności
 Projekt po przerwie: przed pracą sprawdź podatności i wersje (`npm audit`, w tym Vite). Nie kopiuj starego `package.json` do nowego projektu.

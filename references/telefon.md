@@ -25,3 +25,15 @@ Powiększaj przez `transform: scale`, nie przez padding i margines. Hover tylko 
 
 ### Kilka wideo naraz przycina (WDROŻONE)
 Odtwarzaj tylko warstwy, które zaraz będą widoczne. Zakryte ukryj i zatrzymaj.
+
+### Tło podskakuje przy przewijaniu (DZIAŁA, 21.12.2026)
+Przyczyna: pasek adresu zmienia wysokość okna, a tło `position: fixed` skaluje się razem z nim.
+Rozwiązanie: `height: 100lvh` zamiast `inset: 0`, na stronie `overscroll-behavior-y: none`.
+
+### Element `fixed` przykleja się do rodzica zamiast do okna (DZIAŁA, 21.12.2026)
+Przyczyna: `backdrop-filter`, `filter` lub `transform` na rodzicu tworzy nowy układ odniesienia.
+Rozwiązanie: wynieś element poza tego rodzica.
+
+### Ozdoba ukryta dla czytników łapie fokus (WDROŻONE, 22.12.2026)
+Przyczyna: skrypt ustawia `tabIndex = 0` na linku wewnątrz `aria-hidden="true"`.
+Rozwiązanie: stałe `tabindex="-1"`, a ten sam cel dostępny w zwykłym menu. Automatyczny test dostępności łatwo to przeoczy, jeśli element pojawia się dopiero po akcji.

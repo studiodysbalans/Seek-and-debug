@@ -45,3 +45,9 @@ Rozwiązanie: nie oddawaj myszy przy otwieraniu okien, rysuj własny kursor z `m
 
 ### Śnieg i cząsteczki (DZIAŁA, strona z intrem 3D)
 Objętość płatków wyśrodkuj na wysokości oka, nie na początku układu. Inaczej górna część ekranu jest pusta.
+
+### Postać w sieci ścieżek z rozwidleniami (WDROŻONE, strona z intrem 3D, 20.12.2026)
+Objaw: każda poprawka skrętu psuła wejście albo wyjście z odnogi.
+Przyczyna: postać jechała po krzywej, a rozwidlenie było osobnym stanem z własnymi wyjątkami.
+Rozwiązanie: postać ma własną pozycję i zwrot, a ścieżki to korytarze o zadanej szerokości. Przy krawędzi postać się ślizga, lekka asysta celuje kilka metrów przed nią. Na obecnej ścieżce trzyma ją histereza, żeby odnogi nie wciągały.
+Lekcja: gdy trzecia poprawka wyjątku psuje inny wyjątek, zmień model, nie dokładaj warunku.

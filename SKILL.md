@@ -1,5 +1,5 @@
 ---
-name: sprawdzone-rozwiazania
+name: "sprawdzone-rozwiazania"
 description: Rozwiązania techniczne, które już zadziałały w realnych projektach. Używaj przed naprawą lub budową - audio, iOS, formularz, Cloudflare, WebGL, generator stron - i zawsze po dwóch nieudanych próbach naprawy.
 ---
 
@@ -23,13 +23,13 @@ Czytaj tylko plik, którego potrzebujesz.
 
 | Objaw albo zadanie | Plik |
 |---|---|
-| Brak dźwięku na iPhonie, dźwięk po drugim tapnięciu, urywek sampla przy starcie, muzyka w tle | `references/audio.md` |
+| Brak dźwięku na iPhonie, dźwięk po drugim tapnięciu, suwak głośności nie działa, bzyknięcia, cisza po ponownym otwarciu, muzyka w tle i między stronami | `references/audio.md` |
 | Formularz kontaktowy, wysyłka maila, Turnstile, spam | `references/formularz.md` |
 | Sekret "nie działa", 403 lub 404 po wdrożeniu, stara wersja strony, deploy na konto klienta, D1, limity zapytań | `references/cloudflare.md` |
-| Strona skacze po tapnięciu w pole, układ się rozjeżdża przy klawiaturze, przewijanie na dotyk, pełny ekran na iOS | `references/telefon.md` |
-| Joystick, żyroskop, blokada przewijania sceny, czarne błyski, zły rozmiar płótna, mysz po Esc, wolny WebGL | `references/scena-i-gra.md` |
-| Wiele podstron z jednego szablonu, PL i EN, sitemap, llms.txt, CSP, fonty, LCP, CLS | `references/generator-i-wydajnosc.md` |
-| Kilku agentów w jednym repo, limity tokenów, handoff, czerwone testy w CI | `references/agenci-i-testy.md` |
+| Strona skacze po tapnięciu w pole, układ się rozjeżdża przy klawiaturze, tło podskakuje, element `fixed` nie trzyma się okna, przewijanie na dotyk, pełny ekran na iOS | `references/telefon.md` |
+| Joystick, żyroskop, postać na ścieżkach z rozwidleniami, blokada przewijania sceny, czarne błyski, zły rozmiar płótna, mysz po Esc, wolny WebGL | `references/scena-i-gra.md` |
+| Skrypt lub styl w Astro działa tylko po odświeżeniu, wiele podstron z jednego szablonu, PL i EN, sitemap, llms.txt, CSP, fonty, LCP, CLS | `references/generator-i-wydajnosc.md` |
+| Kilku agentów w jednym repo, limity tokenów, limit GitHub Actions, handoff, czerwone testy w CI | `references/agenci-i-testy.md` |
 
 Gotowy kod jest w `szablony/`. Dopasuj go do projektu, nie wklejaj na ślepo.
 
@@ -58,3 +58,7 @@ Gdzie jest kod:
 ```
 
 Nie zapisuj sekretów, kluczy, adresów e-mail ani danych klientów. Nazwy klientów, prywatnych repo i ścieżki do ich kodu wpisuj tylko do `references/prywatne.md`. W pozostałych plikach używaj opisu, np. "strona klienta".
+
+## Aktualizacja i publikacja
+
+Zanim zmienisz ten skill albo wyślesz go do publicznego repo, przeczytaj `references/prywatne.md` i wykonaj opisaną tam kontrolę. Jeśli tego pliku nie ma, pracujesz na wersji publicznej: nie dopisuj do niej żadnych nazw projektów, klientów, osób ani ścieżek.
