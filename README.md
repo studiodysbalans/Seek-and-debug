@@ -2,7 +2,7 @@
 
 **PL** · [EN](#english)
 
-Skill dla agentów AI (`sprawdzone-rozwiazania`): baza problemów technicznych z prawdziwych projektów webowych, razem z przyczyną, rozwiązaniem i tym, co nie zadziałało.
+Skill dla agentów AI (`seek-and-debug`): baza problemów technicznych z prawdziwych projektów webowych, razem z przyczyną, rozwiązaniem i tym, co nie zadziałało.
 
 ## Po co powstał
 
@@ -19,6 +19,7 @@ Agent, który nie pamięta poprzednich projektów, rozwiązuje ten sam problem o
 | Formularz | Turnstile, Cloudflare Pages Functions, Google Apps Script |
 | Cloudflare | sekrety, cache, D1, wdrożenie na konto klienta |
 | Telefon | klawiatura a `svh`, przewijanie na dotyk, pełny ekran na iOS |
+| Interfejs | włączony przycisk, który wygląda na większy od sąsiadów |
 | WebGL i gry | joystick, żyroskop, czarny błysk, wydajność |
 | Generatory stron | dwa języki, kontrola treści przed buildem, fonty, CLS |
 | Praca z agentami | podział plików, handoff, testy w CI |
@@ -30,13 +31,13 @@ Każdy wpis ma status: **DZIAŁA** (potwierdzone na urządzeniu albo pomiarem), 
 **Claude Code** (PowerShell, Windows):
 
 ```powershell
-git clone https://github.com/studiodysbalans/Seek-and-debug "$HOME\.claude\skills\sprawdzone-rozwiazania"
+git clone https://github.com/studiodysbalans/Seek-and-debug "$HOME\.claude\skills\seek-and-debug"
 ```
 
 Linux / macOS:
 
 ```bash
-git clone https://github.com/studiodysbalans/Seek-and-debug ~/.claude/skills/sprawdzone-rozwiazania
+git clone https://github.com/studiodysbalans/Seek-and-debug ~/.claude/skills/seek-and-debug
 ```
 
 ## Ograniczenia
@@ -63,12 +64,12 @@ Studio ÐysBalans · kontakt@dysbalans.dev · [github.com/studiodysbalans](https
 
 [PL](#seek-and-debug) · **EN**
 
-"Proven solutions": a skill for AI agents. It collects technical problems from real web projects, each with its cause, the fix and what did not work. The skill itself is written in Polish.
+A skill for AI agents (`seek-and-debug`). It collects technical problems from real web projects, each with its cause, the fix and what did not work. The skill itself is written in Polish.
 
 - **A brake.** After two failed fixes the agent stops writing code, goes back to the last working version and tests a single hypothesis.
 - **A memory.** A symptom table points to one short document, so the agent does not read everything.
 
-It covers browser audio on iOS, contact forms (Turnstile, Cloudflare Pages Functions, Google Apps Script), Cloudflare deployment and D1, mobile layout issues, WebGL scenes and games, bilingual page generators, and working with several AI agents in one repository.
+It covers browser audio on iOS, contact forms (Turnstile, Cloudflare Pages Functions, Google Apps Script), Cloudflare deployment and D1, mobile layout issues, button states, WebGL scenes and games, bilingual page generators, and working with several AI agents in one repository.
 
 Every entry has a status: confirmed on a device or by measurement, deployed but unconfirmed, or a hypothesis. The code in `szablony/` is simplified: `apps-script.gs` is an untested skeleton, and this version of `joystick.js` was only tested in Node. Client and private repository names have been removed.
 

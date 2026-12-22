@@ -1,9 +1,11 @@
 ---
-name: "sprawdzone-rozwiazania"
-description: Rozwiązania techniczne, które już zadziałały w realnych projektach. Używaj przed naprawą lub budową - audio, iOS, formularz, Cloudflare, WebGL, generator stron - i zawsze po dwóch nieudanych próbach naprawy.
+name: seek-and-debug
+description: Seek and debug - sprawdzone rozwiązania techniczne, które już zadziałały w realnych projektach. Używaj przed naprawą lub budową - audio, iOS, formularz, Cloudflare, WebGL, generator stron - i zawsze po dwóch nieudanych próbach naprawy.
 ---
 
-# Sprawdzone rozwiązania
+# Seek and debug
+
+Baza sprawdzonych rozwiązań (wcześniej `sprawdzone-rozwiazania`).
 
 Cel: nie rozwiązywać drugi raz tego, co już działało, i nie dokładać warstw do kodu, który wymaga cofnięcia.
 
@@ -27,6 +29,7 @@ Czytaj tylko plik, którego potrzebujesz.
 | Formularz kontaktowy, wysyłka maila, Turnstile, spam | `references/formularz.md` |
 | Sekret "nie działa", 403 lub 404 po wdrożeniu, stara wersja strony, deploy na konto klienta, D1, limity zapytań | `references/cloudflare.md` |
 | Strona skacze po tapnięciu w pole, układ się rozjeżdża przy klawiaturze, tło podskakuje, element `fixed` nie trzyma się okna, przewijanie na dotyk, pełny ekran na iOS | `references/telefon.md` |
+| Włączony przycisk wygląda na większy od sąsiadów, przełącznik jak tabliczka, ramka wewnątrz przycisku | `references/interfejs.md` |
 | Joystick, żyroskop, postać na ścieżkach z rozwidleniami, blokada przewijania sceny, czarne błyski, zły rozmiar płótna, mysz po Esc, wolny WebGL | `references/scena-i-gra.md` |
 | Skrypt lub styl w Astro działa tylko po odświeżeniu, wiele podstron z jednego szablonu, PL i EN, sitemap, llms.txt, CSP, fonty, LCP, CLS | `references/generator-i-wydajnosc.md` |
 | Kilku agentów w jednym repo, limity tokenów, limit GitHub Actions, handoff, czerwone testy w CI | `references/agenci-i-testy.md` |
