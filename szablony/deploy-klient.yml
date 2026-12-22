@@ -1,0 +1,32 @@
+# Wdrożenie na konto Cloudflare klienta bez łączenia go z GitHubem. Plik: .github/workflows/deploy-klient.yml
+# Sekrety repo: CLOUDFLARE_API_TOKEN (tylko Pages Edit), CLOUDFLARE_ACCOUNT_ID. Podmień NAZWA-PROJEKTU i katalog site.
+name: Wdróż na konto klienta
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: deploy-klient
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PROJECT: NAZWA-PROJEKTU
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Załóż projekt Pages, jeśli go nie ma
+        run: |
+          if ! npx --yes wrangler@4 pages project list | grep -qw "$PROJECT"; then
+            npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main
+          fi
+      # Z korzenia repo, żeby wrangler zabrał też functions/
+      - name: Wdróż
+        run: npx --yes wrangler@4 pages deploy site --project-name="$PROJECT" --branch=main
