@@ -23,6 +23,19 @@ Powiększaj przez `transform: scale`, nie przez padding i margines. Hover tylko 
 - Strona na iPhonie nie wymusi pełnego ekranu ani orientacji. Obejście: Safari, "Dodaj do ekranu początkowego" i `display: fullscreen` w manifeście.
 - Niechciane powiększanie przy podwójnym tapnięciu: `touch-action: manipulation` na danym elemencie. Zostaw powiększanie dwoma palcami.
 
+### Pasek pod stroną uruchomioną z ikony na iPhonie (DZIAŁA, iPhone, 23.12.2026, gra PWA)
+Objaw: gra otwarta z ekranu początkowego ma na dole pusty pasek, w Safari go nie ma. Występuje z `viewport-fit=cover` i `black-translucent`.
+Przyczyna 1: iOS podaje `innerHeight`, `100dvh` i `height: 100%` mniejsze od ekranu o pasek stanu (na iPhonie 15 Pro Max 59 px). Zgłoszenia WebKit: 254868, 313800, 336512.
+Przyczyna 2, własna: sama gra miała już pełną wysokość, ale `body` z `height: 100%` i `overflow: hidden` przycinało ją do krótszego okna.
+Rozwiązanie:
+- Gdy `navigator.standalone === true`, weź wysokość z `screen` (dłuższy bok w pionie, krótszy w poziomie) i zapisz w `--app-h`. Tylko gdy różnica wynosi do ok. 130 px, bo większa to okno na iPadzie.
+- Tę samą wysokość dostają `html`, `body`, kontener gry i nakładki `position: fixed`.
+- Przelicz po `resize`, `orientationchange`, `pageshow` i po wyjściu z pola tekstowego.
+- Tło `html` w kolorze gry, żeby ewentualna resztka nie była biała.
+Nie działało: wysokość ustawiona tylko na kontenerze gry. W poziomie pomogło, w pionie pasek został.
+Test bez telefonu: okno 932 px, podmienione `innerHeight` na 873 i `html { height: 873px !important }`. `document.elementFromPoint` tuż nad dolną krawędzią musi trafić w grę. Sam `offsetHeight` kontenera nie wystarczy, bo nie widzi przycięcia.
+Sprawdzone na: iPhone 15 Pro Max, pion i poziom, oraz emulacja w Chrome.
+
 ### Kilka wideo naraz przycina (WDROŻONE)
 Odtwarzaj tylko warstwy, które zaraz będą widoczne. Zakryte ukryj i zatrzymaj.
 

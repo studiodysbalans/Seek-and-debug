@@ -38,6 +38,26 @@ Przyczyny znalezione w kodzie: cykl `suspend()` i `resume()` puszczany na kontek
 Rozwiązanie: cykl `suspend/resume` tylko po powrocie z pamięci podręcznej (`pageshow` z `persisted`), wyciszenie ok. 75 ms przed zatrzymaniem, `disconnect()` w `onended`, `resume()` po `interrupted`.
 Sprawdzone na: powrót z innej aplikacji działa, długa sesja niesprawdzona.
 
+### Aplikacja z ikony na iPhonie milczy, a w Safari gra (DZIAŁA, iPhone, 23.12.2026, gra PWA)
+Objaw: ta sama strona gra w przeglądarce, a uruchomiona z ekranu początkowego jest cicho. Czasem gra tylko za pierwszym razem.
+Przyczyna (ze zgłoszeń WebKit, nie z pomiaru): po powrocie z tła stary `AudioContext` potrafi być w stanie `running` i milczeć (291892), a element `<audio>` nie rusza po ponownym otwarciu (295518).
+Rozwiązanie, wdrożone razem:
+- Po każdym wyjściu z gry oznacz kontekst jako nieświeży. Przy następnym dotknięciu zamknij go i postaw nowy. Zdekodowane `AudioBuffer` można użyć ponownie.
+- Budzenie na `pointerup`, `touchend`, `click` i `keydown`, w jednym miejscu i przy każdym dotknięciu. Samo `pointerdown` na dotyku nie liczy się jako gest.
+- Muzyka w tym trybie ze zdekodowanej próbki, nie z `<audio>`. Dekodowanie przez `OfflineAudioContext` w 32 kHz oszczędza ok. 1/3 pamięci względem 48 kHz. Poprzedni utwór zwolnij przed dekodowaniem następnego.
+- `navigator.audioSession.type = 'playback'`, jeśli istnieje. Uwaga: strona gra wtedy także przy wyciszonym telefonie.
+- `resume()` przy każdym stanie innym niż `running`, także `interrupted`.
+Sprawdzone na: iPhone 15 Pro Max. Dźwięk wraca po wygaszeniu ekranu, zminimalizowaniu i przejściu do innej aplikacji. Nie wiadomo, która z tych zmian pomogła, bo weszły naraz.
+
+### Dźwięk w aplikacji na iPhonie znika losowo w trakcie gry (DZIAŁA, iPhone, przyczyna nieustalona, 23.12.2026, gra PWA)
+Objaw: gra, po czym w przypadkowej chwili milknie, np. przy skoku na przeszkodę. W Chrome nie do odtworzenia.
+Najpierw wyklucz: zaplanowaną ciszę między utworami. Zapytaj, czy znikają też kroki i kliknięcia.
+Podejrzani (nie sprawdzano osobno): węzły bez `disconnect()` po `onended` (przybywało ich z każdym krokiem), brak limitu jednoczesnych głosów, plik po nieudanym dekodowaniu zapamiętany jako pusty na całą sesję.
+Wdrożone: zwalnianie węzłów, limit 16 głosów, ponowna próba po błędzie pliku i strażnik. Strażnik co sekundę sprawdza, czy `currentTime` rośnie. Jeśli nie, próbuje `resume()`, a przy następnym dotknięciu stawia nowy kontekst.
+Pułapka: strażnik nie może kasować znacznika "gracz wyszedł z gry", tylko własny. Inaczej odwoła postawienie nowego kontekstu, gdy stary działa tylko z nazwy.
+Diagnoza na telefonie bez konsoli: przycisk "Sprawdź dźwięk" w ustawieniach pokazuje stan kontekstu, typ sesji, liczbę odbudów, wymiary ekranu i dziennik zdarzeń z sekundami. Wystarczy zrzut ekranu.
+Po tych zmianach zanik nie wrócił w teście na iPhonie 15 Pro Max.
+
 ### Muzyka urywa się przy przejściu na podstronę (DZIAŁA, iPhone, 21.12.2026)
 Przyczyna: pełne przeładowanie niszczy `<audio>` i `AudioContext`, a nowa strona wymaga nowego gestu.
 Rozwiązanie: w Astro `ClientRouter` i `transition:persist` na odtwarzaczu. Każdy adres dalej jest osobnym HTML-em. Pułapki są w `generator-i-wydajnosc.md`.
@@ -57,6 +77,7 @@ Zmierz LUFS plików, które już grają, i dopasuj nowe do nich. Tu baza miała 
 
 ### Muzyka w tle z przenikaniem (WDROŻONE, gra 3D)
 Rozwiązanie: długie utwory grają z elementu `<audio>` (strumieniowo), podpiętego przez `createMediaElementSource` do własnego `GainNode`. Głośność ustawiaj na `GainNode`, bo `audio.volume` nie działa na iOS i iPadOS. Poprzedni utwór wyciszaj dopiero, gdy nowy naprawdę zagra. Po zatrzymaniu: `pause()`, usuń `src`, `load()`, odłącz węzły.
+Wyjątek: strona uruchomiona z ikony na iPhonie. Tam zobacz wpis "Aplikacja z ikony na iPhonie milczy".
 
 ### Efekty bez plików (WDROŻONE, gra 2D)
 Syntezowane dźwięki w Web Audio, jedna funkcja `unlock()` i kontrola `ac.state === "running"` przed każdym dźwiękiem.

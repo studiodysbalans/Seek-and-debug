@@ -25,10 +25,10 @@ Czytaj tylko plik, którego potrzebujesz.
 
 | Objaw albo zadanie | Plik |
 |---|---|
-| Brak dźwięku na iPhonie, dźwięk po drugim tapnięciu, suwak głośności nie działa, bzyknięcia, cisza po ponownym otwarciu, muzyka w tle i między stronami | `references/audio.md` |
+| Brak dźwięku na iPhonie, dźwięk po drugim tapnięciu, suwak głośności nie działa, bzyknięcia, cisza po ponownym otwarciu, cisza w aplikacji z ikony (PWA), dźwięk znika losowo, muzyka w tle i między stronami | `references/audio.md` |
 | Formularz kontaktowy, wysyłka maila, Turnstile, spam | `references/formularz.md` |
 | Sekret "nie działa", 403 lub 404 po wdrożeniu, stara wersja strony, deploy na konto klienta, D1, limity zapytań | `references/cloudflare.md` |
-| Strona skacze po tapnięciu w pole, układ się rozjeżdża przy klawiaturze, tło podskakuje, element `fixed` nie trzyma się okna, przewijanie na dotyk, pełny ekran na iOS | `references/telefon.md` |
+| Strona skacze po tapnięciu w pole, układ się rozjeżdża przy klawiaturze, tło podskakuje, element `fixed` nie trzyma się okna, przewijanie na dotyk, pełny ekran na iOS, pusty pasek na dole w aplikacji z ikony (PWA) | `references/telefon.md` |
 | Włączony przycisk wygląda na większy od sąsiadów, przełącznik jak tabliczka, ramka wewnątrz przycisku | `references/interfejs.md` |
 | Joystick, żyroskop, postać na ścieżkach z rozwidleniami, blokada przewijania sceny, czarne błyski, zły rozmiar płótna, mysz po Esc, wolny WebGL | `references/scena-i-gra.md` |
 | Skrypt lub styl w Astro działa tylko po odświeżeniu, wiele podstron z jednego szablonu, PL i EN, sitemap, llms.txt, CSP, fonty, LCP, CLS | `references/generator-i-wydajnosc.md` |
